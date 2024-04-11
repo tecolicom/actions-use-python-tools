@@ -1,3 +1,8 @@
+## v1.3
+
+- do not use --prefix option with pip command for installation
+  not sure work with older versions
+
 ## v1.2
 
 - fix for install strategy update introduced in python3.10
