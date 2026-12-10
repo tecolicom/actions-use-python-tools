@@ -41,6 +41,11 @@ runs:
             directory="$install_base/bin $(echo $install_base/lib/python*)"
         fi
         command="$pip install"
+        # PEP 668: allow installing into externally managed environment
+        if $pip install --help 2>/dev/null | grep -q -- --break-system-packages
+        then
+            command+=" --break-system-packages"
+        fi
         given_key="${{ inputs.key }}"
         version_key="$( echo "$pip_version" | (md5sum||md5) | awk '{print $1}' )"
         key="${given_key:+$given_key-}${version_key}"
