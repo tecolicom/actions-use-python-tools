@@ -1,3 +1,9 @@
+## v1.4
+
+- use `--break-system-packages` option if pip supports it (PEP 668)
+- use sysconfig to get install directories on macOS, because Homebrew
+  python is installed under /opt/homebrew on Apple Silicon
+
 ## v1.3
 
 - do not use --prefix option with pip command for installation
