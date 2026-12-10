@@ -40,6 +40,13 @@ runs:
         else
             directory="$install_base/bin $(echo $install_base/lib/python*)"
         fi
+        # On macOS, Homebrew python is not always under /usr/local
+        # (/opt/homebrew on Apple Silicon), so ask python itself.
+        if [ "$(uname -s)" == Darwin ]
+        then
+            directory="$($python -c 'import sysconfig; p = sysconfig.get_paths(); print(p["scripts"], p["purelib"])')"
+        fi
+        echo "directory: $directory"
         command="$pip install"
         # PEP 668: allow installing into externally managed environment
         if $pip install --help 2>/dev/null | grep -q -- --break-system-packages
