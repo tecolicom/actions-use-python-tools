@@ -21,7 +21,7 @@ jobs:
       - run: test "${{ steps.action.outputs.cache-hit }}" != true
   cached:
     needs: initial
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ./
@@ -33,7 +33,7 @@ jobs:
       - run: test "${{ steps.action.outputs.cache-hit }}" == true
   no-cache:
     needs: initial
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ./
@@ -45,7 +45,7 @@ jobs:
       - run: test "${{ steps.action.outputs.cache-hit }}" != true
   key:
     needs: initial
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ./
