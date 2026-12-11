@@ -82,4 +82,6 @@ runs:
         : check
         tools="${{ inputs.tools }}"
         pip="${{ steps.setup.outputs.pip}}"
+        echo "::group::$pip show -f $tools"
         $pip show -f $tools
+        echo "::endgroup::"
