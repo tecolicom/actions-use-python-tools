@@ -54,7 +54,8 @@ runs:
             command+=" --break-system-packages"
         fi
         given_key="${{ inputs.key }}"
-        version_key="$( echo "$pip_version" | (md5sum||md5) | awk '{print $1}' )"
+        # python prefix and X.Y, not affected by pip or patch level updates
+        version_key="$( $python -c 'import sys; print(sys.prefix, "%d.%d" % sys.version_info[:2])' | (md5sum||md5) | awk '{print $1}' )"
         key="${given_key:+$given_key-}${version_key}"
         sed 's/^ *//' << END >> $GITHUB_ENV
             PIP_ROOT_USER_ACTION=ignore

@@ -1,3 +1,7 @@
+## v1.6
+
+- use python prefix and X.Y version instead of pip version for cache key
+
 ## v1.4
 
 - use `--break-system-packages` option if pip supports it (PEP 668)
