@@ -1,7 +1,3 @@
-## v1.5
-
-- group `pip show -f` output in the log
-
 ## v1.4
 
 - use `--break-system-packages` option if pip supports it (PEP 668)
